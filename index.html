@@ -1,712 +1,423 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planeta Celulares e Acessórios</title>
-    <meta name="description" content="O seu novo smartphone está no Planeta. Celulares e Acessórios com o melhor preço e atendimento.">
+    <title>Outlet Informática e Variedades</title>
+    <meta name="description" content="Tecnologia, Acessórios e Variedades com Preço de Outlet em Goiânia. Tudo o que você precisa em um só lugar.">
+    
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#051024',
+                            card: '#111D4A',
+                            primary: '#FFB800',
+                            primaryHover: '#F29C00',
+                            secondary: '#00E5FF',
+                            secondaryHover: '#16C2A3'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
-        :root {
-            --bg-color: #050505; /* Black/very dark graphite */
-            --card-bg: #141414;
-            --card-border: #222222;
-            --brand-green: #7ED957;
-            --brand-green-hover: #6bc944;
-            --text-title: #FFFFFF;
-            --text-sub: #CCCCCC;
-            --font-family: 'Inter', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-title);
-            font-family: var(--font-family);
+            background-color: #051024;
+            color: #ffffff;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
         }
-
-        /* Typography */
-        h1, h2, h3, h4 {
-            font-weight: 800;
-            color: var(--text-title);
-            line-height: 1.2;
-        }
-
-        p {
-            color: var(--text-sub);
-            font-weight: 400;
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(5, 5, 5, 0.85);
+        
+        .glass-header {
+            background: rgba(5, 16, 36, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            z-index: 1000;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        .logo .brand {
-            color: var(--brand-green);
-        }
-
-        .logo .suffix {
-            color: var(--text-title);
-        }
-
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 22px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50px;
-            font-size: 15px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--brand-green);
-            color: var(--brand-green);
-            background: rgba(126, 217, 87, 0.05);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 160px 0 100px;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-
-        /* Subtle green background glow */
-        .hero::before {
-            content: '';
+        .hero-glow {
             position: absolute;
-            top: 30%;
-            right: 15%;
-            width: 400px;
-            height: 400px;
-            background: var(--brand-green);
-            filter: blur(200px);
+            width: 50vw;
+            height: 50vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: radial-gradient(circle, rgba(0,229,255,0.15) 0%, rgba(5,16,36,0) 70%);
+            top: 5%;
+            right: -5%;
             border-radius: 50%;
-            opacity: 0.15;
-            z-index: -1;
+            z-index: 0;
+            pointer-events: none;
         }
 
-        .hero-content {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-        }
-
-        .hero-text {
-            flex: 1;
-        }
-
-        .hero-text h1 {
-            font-size: 64px;
-            margin-bottom: 24px;
-            letter-spacing: -1.5px;
-        }
-
-        .hero-text p {
-            font-size: 22px;
-            margin-bottom: 48px;
+        .hero-glow-2 {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
             max-width: 500px;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background-color: var(--brand-green);
-            color: #000;
-            padding: 18px 40px;
-            border-radius: 50px;
-            font-size: 18px;
-            font-weight: 800;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(126, 217, 87, 0.25);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--brand-green-hover);
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px rgba(126, 217, 87, 0.4);
-        }
-
-        .hero-image {
-            flex: 1;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-image img {
-            max-width: 100%;
-            height: auto;
-            mix-blend-mode: lighten;
-            animation: float 6s ease-in-out infinite;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Mockup subtle reflection */
-        .hero-image::after {
-            content: '';
-            position: absolute;
-            bottom: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 70%;
-            height: 20px;
-            background: var(--brand-green);
-            filter: blur(35px);
-            opacity: 0.3;
+            max-height: 500px;
+            background: radial-gradient(circle, rgba(255,184,0,0.1) 0%, rgba(5,16,36,0) 70%);
+            bottom: -10%;
+            left: -10%;
             border-radius: 50%;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-
-        /* Products Section */
-        .section-title {
-            font-size: 40px;
-            margin-bottom: 50px;
-            text-align: center;
-            letter-spacing: -1px;
-        }
-
-        .section-title span {
-            color: var(--brand-green);
-        }
-
-        .products {
-            padding: 100px 0;
-            position: relative;
-        }
-
-        .category {
-            margin-bottom: 100px;
-        }
-
-        .category-header {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-
-        .category-header h3 {
-            font-size: 32px;
-            letter-spacing: -0.5px;
-        }
-
-        .category-line {
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 24px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            border-radius: 20px;
-            box-shadow: inset 0 0 0 1px transparent;
-            transition: all 0.4s ease;
+            z-index: 0;
             pointer-events: none;
         }
 
-        .card:hover {
-            transform: translateY(-12px);
-            background-color: #1a1a1a;
-            box-shadow: 0 15px 35px rgba(126, 217, 87, 0.08);
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-
-        .card:hover::before {
-            box-shadow: inset 0 0 0 1px rgba(126, 217, 87, 0.5);
-        }
-
-        .card:hover .card-img img {
-            transform: scale(1.08);
-        }
-
-        .card-img {
-            width: 100%;
-            height: 240px;
-            border-radius: 12px;
-            background: #000;
-            margin-bottom: 24px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .card-img img {
-            max-width: 80%;
-            max-height: 80%;
-            object-fit: contain;
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .card-title {
-            font-size: 20px;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .card-price {
-            font-size: 26px;
-            color: var(--brand-green);
-            font-weight: 800;
-            margin-bottom: 24px;
-        }
-
-        .btn-card {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 16px;
-            background: rgba(126, 217, 87, 0.08);
-            color: var(--brand-green);
-            border: 1px solid rgba(126, 217, 87, 0.25);
-            border-radius: 14px;
-            font-weight: 600;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            margin-top: auto;
-        }
-
-        .card:hover .btn-card {
-            background: var(--brand-green);
-            color: #000;
-            border-color: var(--brand-green);
-        }
-
-        /* Sobre Section */
-        .sobre {
-            padding: 100px 0;
-            background: linear-gradient(180deg, var(--bg-color) 0%, #0d0d0d 100%);
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .info-box {
-            background: var(--card-bg);
-            border: 1px solid rgba(126, 217, 87, 0.2);
-            border-radius: 30px;
-            padding: 70px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        }
-
-        .info-box::after {
-            content: '';
-            position: absolute;
-            bottom: -50%;
-            right: -10%;
-            width: 400px;
-            height: 400px;
-            background: var(--brand-green);
-            filter: blur(180px);
-            opacity: 0.12;
-            pointer-events: none;
-        }
-
-        .info-content h2 {
-            font-size: 44px;
-            margin-bottom: 24px;
-            letter-spacing: -1px;
-        }
-
-        .info-content p {
-            font-size: 20px;
-            margin-bottom: 40px;
-        }
-
-        .info-details {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
-        }
-
-        .info-icon {
-            width: 56px;
-            height: 56px;
-            background: rgba(126, 217, 87, 0.1);
-            color: var(--brand-green);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            flex-shrink: 0;
-        }
-
-        .info-text h4 {
-            font-size: 18px;
-            margin-bottom: 6px;
-            color: #fff;
-        }
-
-        .info-text p {
-            font-size: 16px;
-            margin-bottom: 0;
-            color: var(--text-sub);
-        }
-
-        /* Footer */
-        footer {
-            padding: 40px 0;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            background: #000;
-        }
-
-        footer p {
-            font-size: 15px;
-            color: #666;
-        }
-
-        /* FAB */
-        .fab {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            width: 64px;
-            height: 64px;
-            background-color: var(--brand-green);
-            color: #000;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 34px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-            z-index: 999;
-            animation: pulse-green 2s infinite;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .fab:hover {
-            transform: scale(1.15) rotate(5deg);
-        }
-
-        @keyframes pulse-green {
-            0% { box-shadow: 0 0 0 0 rgba(126, 217, 87, 0.6); }
-            70% { box-shadow: 0 0 0 25px rgba(126, 217, 87, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(126, 217, 87, 0); }
-        }
-
-        /* Responsive */
-        @media (max-width: 992px) {
-            .hero-content {
-                flex-direction: column;
-                text-align: center;
-                gap: 50px;
-            }
-            .hero-text h1 {
-                font-size: 48px;
-            }
-            .hero-text p {
-                margin: 0 auto 30px;
-            }
-            .info-box {
-                grid-template-columns: 1fr;
-                padding: 40px 30px;
-                gap: 40px;
-            }
-            .hero {
-                padding-top: 140px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .hero-text h1 {
-                font-size: 36px;
-            }
-            .section-title {
-                font-size: 32px;
-            }
-            .info-content h2 {
-                font-size: 32px;
-            }
-            .info-box {
-                padding: 30px 20px;
-            }
-            .fab {
-                bottom: 20px;
-                right: 20px;
-            }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
-<body>
+<body class="antialiased overflow-x-hidden relative">
 
-    <!-- Header -->
-    <header>
-        <div class="container header-content">
-            <a href="#" class="logo">
-                <span class="brand">Planeta</span><span class="suffix"> Celulares</span>
-            </a>
-            <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vim pelo site e gostaria de atendimento." target="_blank" class="btn-outline">
-                <i class="fab fa-whatsapp"></i> Contato
-            </a>
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex-shrink-0 flex items-center gap-2">
+                    <div class="font-display text-2xl font-extrabold tracking-tight">
+                        <span class="text-brand-primary drop-shadow-[0_0_10px_rgba(255,184,0,0.3)]">OUTLET</span>
+                        <span class="text-brand-secondary font-medium text-xl ml-1 drop-shadow-[0_0_8px_rgba(0,229,255,0.3)]">da Informática</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#produtos" class="text-gray-300 hover:text-brand-secondary transition-colors font-medium">Produtos</a>
+                    <a href="#variedades" class="text-gray-300 hover:text-brand-secondary transition-colors font-medium">Variedades</a>
+                    <a href="#localizacao" class="text-gray-300 hover:text-brand-secondary transition-colors font-medium">Localização</a>
+                </nav>
+
+                <!-- Social & Contact -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="https://www.instagram.com/outlet.informatica.variedades/" target="_blank" class="text-gray-400 hover:text-brand-primary transition-colors hover:scale-110 duration-300">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://wa.me/5562984559668?text=Olá, vim pelo site e gostaria de atendimento." target="_blank" class="bg-transparent border border-brand-primary text-brand-primary hover:bg-gradient-to-r hover:from-brand-primary hover:to-brand-primaryHover hover:text-brand-navy px-5 py-2.5 rounded-full font-semibold transition-all duration-300 flex items-center gap-2 hover:shadow-[0_0_15px_rgba(255,184,0,0.4)]">
+                        Falar Conosco
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white p-2">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-card/95 backdrop-blur-md border-t border-gray-800 absolute w-full transition-all duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-2 shadow-2xl shadow-black/50">
+                <a href="#produtos" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-brand-secondary hover:bg-brand-navy rounded-lg transition-colors mobile-link">Produtos</a>
+                <a href="#variedades" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-brand-secondary hover:bg-brand-navy rounded-lg transition-colors mobile-link">Variedades</a>
+                <a href="#localizacao" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-brand-secondary hover:bg-brand-navy rounded-lg transition-colors mobile-link">Localização</a>
+                <div class="border-t border-gray-700 my-2 pt-2"></div>
+                <a href="https://www.instagram.com/outlet.informatica.variedades/" target="_blank" class="flex items-center gap-3 px-3 py-3 text-base font-medium text-gray-300 hover:text-brand-primary transition-colors mobile-link">
+                    <i data-lucide="instagram" class="w-5 h-5"></i> Instagram
+                </a>
+                <a href="https://wa.me/5562984559668?text=Olá, vim pelo site e gostaria de atendimento." target="_blank" class="mt-4 flex justify-center items-center gap-2 w-full bg-gradient-to-r from-brand-primary to-brand-primaryHover text-brand-navy px-5 py-3 rounded-xl font-bold transition-all shadow-[0_0_15px_rgba(255,184,0,0.3)]">
+                    Falar Conosco no WhatsApp
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <h1>O seu novo smartphone está no Planeta.</h1>
-                <p>Celulares e Acessórios com o melhor preço e atendimento exclusivo que você merece.</p>
-                <a href="#produtos" class="btn-primary">
-                    <i class="fab fa-whatsapp"></i> Ver Ofertas no WhatsApp
-                </a>
-            </div>
-            <div class="hero-image">
-                <!-- A sleek smartphone mockup image -->
-                <img src="./hero-phone.png" alt="Smartphone Moderno">
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[90vh] flex items-center">
+        <div class="hero-glow"></div>
+        <div class="hero-glow-2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <div class="reveal">
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        Tecnologia, Acessórios e Variedades com <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-[#FF8A00]">Preço de Outlet.</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 mb-8 max-w-xl leading-relaxed">
+                        Tudo o que você precisa em um só lugar. Atendimento rápido e entrega com segurança em Goiânia.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/5562984559668?text=Olá, gostaria de falar com um vendedor." target="_blank" class="bg-gradient-to-r from-brand-primary to-brand-primaryHover text-brand-navy px-8 py-4 rounded-xl font-bold text-lg hover:shadow-[0_0_25px_rgba(255,184,0,0.5)] hover:-translate-y-1 transition-all duration-300 flex justify-center items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                            Falar com Vendedor
+                        </a>
+                        <a href="#produtos" class="bg-brand-card/50 backdrop-blur border border-gray-700 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:border-brand-secondary hover:text-brand-secondary hover:bg-brand-card transition-all duration-300 flex justify-center items-center">
+                            Ver Vitrine
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative lg:ml-auto reveal flex justify-center">
+                    <!-- Decorational background for image -->
+                    <div class="absolute inset-0 bg-brand-secondary/20 rounded-full blur-3xl scale-75 animate-pulse-slow"></div>
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" alt="Setup de Informática e Eletrônicos" class="relative z-10 w-full max-w-md lg:max-w-full rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] shadow-brand-secondary/20 animate-float object-cover aspect-square border border-gray-800/50">
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Products -->
-    <section id="produtos" class="products">
-        <div class="container">
-            <h2 class="section-title">Nossa <span>Vitrine</span></h2>
-
-            <!-- Celulares Category -->
-            <div class="category">
-                <div class="category-header">
-                    <h3>Celulares</h3>
-                    <div class="category-line"></div>
+    <!-- Informática Vitrine -->
+    <section id="produtos" class="py-24 bg-gradient-to-b from-brand-navy to-[#08152e] relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-brand-secondary/30 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-14">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-1.5 bg-brand-secondary rounded-full shadow-[0_0_10px_rgba(0,229,255,0.5)]"></div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold">Informática</h2>
                 </div>
-                <div class="products-grid">
-                    <!-- Card 1 -->
-                    <div class="card">
-                        <div class="card-img">
-                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="Smartphone Alpha">
-                        </div>
-                        <h4 class="card-title">Smartphone Modelo Alpha</h4>
-                        <div class="card-price">R$ 2.499,00</div>
-                        <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vi o Smartphone Modelo Alpha no site e quero saber mais!" target="_blank" class="btn-card">
-                            <i class="fab fa-whatsapp"></i> Comprar agora
-                        </a>
-                    </div>
-                    <!-- Card 2 -->
-                    <div class="card">
-                        <div class="card-img">
-                            <img src="https://images.unsplash.com/photo-1598327105666-5b89351cb315?auto=format&fit=crop&w=500&q=80" alt="Smartphone Beta">
-                        </div>
-                        <h4 class="card-title">Smartphone Modelo Beta</h4>
-                        <div class="card-price">R$ 3.199,00</div>
-                        <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vi o Smartphone Modelo Beta no site e quero saber mais!" target="_blank" class="btn-card">
-                            <i class="fab fa-whatsapp"></i> Comprar agora
-                        </a>
-                    </div>
-                    <!-- Card 3 -->
-                    <div class="card">
-                        <div class="card-img">
-                            <img src="https://images.unsplash.com/photo-1533228100845-08145b01de14?auto=format&fit=crop&w=500&q=80" alt="Smartphone Pro">
-                        </div>
-                        <h4 class="card-title">Smartphone Pro Max</h4>
-                        <div class="card-price">R$ 5.899,00</div>
-                        <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vi o Smartphone Pro Max no site e quero saber mais!" target="_blank" class="btn-card">
-                            <i class="fab fa-whatsapp"></i> Comprar agora
-                        </a>
-                    </div>
-                    <!-- Card 4 -->
-                    <div class="card">
-                        <div class="card-img">
-                            <img src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=500&q=80" alt="Smartphone Lite">
-                        </div>
-                        <h4 class="card-title">Smartphone Lite</h4>
-                        <div class="card-price">R$ 1.599,00</div>
-                        <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vi o Smartphone Lite no site e quero saber mais!" target="_blank" class="btn-card">
-                            <i class="fab fa-whatsapp"></i> Comprar agora
-                        </a>
-                    </div>
-                </div>
+                <p class="text-gray-400 text-lg">Equipamentos e acessórios premium para seu setup.</p>
             </div>
 
-            <!-- Acessórios Category -->
-            <div class="category">
-                <div class="category-header">
-                    <h3>Acessórios</h3>
-                    <div class="category-line"></div>
-                </div>
-                <div class="products-grid">
-                    <!-- Card 5 -->
-                    <div class="card">
-                        <div class="card-img">
-                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80" alt="Fone Bluetooth">
-                        </div>
-                        <h4 class="card-title">Fone de Ouvido Bluetooth</h4>
-                        <div class="card-price">R$ 199,00</div>
-                        <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vi o Fone de Ouvido Bluetooth no site e quero saber mais!" target="_blank" class="btn-card">
-                            <i class="fab fa-whatsapp"></i> Comprar agora
-                        </a>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-brand-card rounded-2xl p-5 border border-gray-800 hover:border-brand-secondary/50 transition-all duration-300 group reveal flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(0,229,255,0.15)] relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent z-10 pointer-events-none opacity-50"></div>
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 bg-[#0a1226] flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" alt="Teclado Mecânico" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
                     </div>
-                    <!-- Card 6 -->
-                    <div class="card">
-                        <div class="card-img">
-                            <img src="https://images.unsplash.com/photo-1615526659837-d51e7fbda71a?auto=format&fit=crop&w=500&q=80" alt="Carregador Turbo">
-                        </div>
-                        <h4 class="card-title">Carregador Fast Charge</h4>
-                        <div class="card-price">R$ 89,00</div>
-                        <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vi o Carregador Fast Charge no site e quero saber mais!" target="_blank" class="btn-card">
-                            <i class="fab fa-whatsapp"></i> Comprar agora
-                        </a>
+                    <h3 class="font-bold text-xl mb-1 group-hover:text-brand-secondary transition-colors relative z-20">Teclado Mecânico RGB</h3>
+                    <p class="text-gray-400 text-sm mb-5 flex-grow relative z-20">Alta performance e precisão para jogos e digitação profissional.</p>
+                    <div class="flex items-center justify-between mt-auto mb-4 relative z-20">
+                        <span class="text-brand-secondary font-bold text-2xl">Consulte</span>
                     </div>
-                    <!-- Card 7 -->
-                    <div class="card">
-                        <div class="card-img">
-                            <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=500&q=80" alt="Smartwatch">
-                        </div>
-                        <h4 class="card-title">Smartwatch Sport</h4>
-                        <div class="card-price">R$ 349,00</div>
-                        <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vi o Smartwatch Sport no site e quero saber mais!" target="_blank" class="btn-card">
-                            <i class="fab fa-whatsapp"></i> Comprar agora
-                        </a>
-                    </div>
-                    <!-- Card 8 -->
-                    <div class="card">
-                        <div class="card-img">
-                            <img src="https://images.unsplash.com/photo-1541560052-5e137f229371?auto=format&fit=crop&w=500&q=80" alt="Capinha Anti-Impacto">
-                        </div>
-                        <h4 class="card-title">Capinha Anti-Impacto</h4>
-                        <div class="card-price">R$ 49,00</div>
-                        <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vi a Capinha Anti-Impacto no site e quero saber mais!" target="_blank" class="btn-card">
-                            <i class="fab fa-whatsapp"></i> Comprar agora
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Sobre Section -->
-    <section id="sobre" class="sobre">
-        <div class="container">
-            <div class="info-box">
-                <div class="info-content">
-                    <h2>Visite Nossa Loja</h2>
-                    <p>Venha conhecer nosso espaço físico. Garantimos segurança, o melhor atendimento e produtos com qualidade superior para você.</p>
-                    <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, gostaria de saber como chegar na loja!" target="_blank" class="btn-primary" style="padding: 16px 32px; font-size: 16px;">
-                        <i class="fas fa-map-marker-alt"></i> Solicitar Rota
+                    <a href="https://wa.me/5562984559668?text=Olá, vi o produto Teclado Mecânico RGB no site e tenho interesse." target="_blank" class="relative z-20 w-full bg-brand-primary/10 border border-brand-primary/50 text-brand-primary text-center py-3 rounded-xl font-bold group-hover:bg-gradient-to-r group-hover:from-brand-primary group-hover:to-brand-primaryHover group-hover:text-brand-navy group-hover:border-transparent transition-all duration-300 shadow-lg flex justify-center items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Comprar no WhatsApp
                     </a>
                 </div>
-                <div class="info-details">
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-map-pin"></i>
-                        </div>
-                        <div class="info-text">
-                            <h4>Endereço</h4>
-                            <p>[INSERIR_ENDERECO]</p>
-                        </div>
+
+                <!-- Card 2 -->
+                <div class="bg-brand-card rounded-2xl p-5 border border-gray-800 hover:border-brand-secondary/50 transition-all duration-300 group reveal flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(0,229,255,0.15)] relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent z-10 pointer-events-none opacity-50"></div>
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 bg-[#0a1226] flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1605773527852-c546a8584ea3?auto=format&fit=crop&w=400&q=80" alt="Mouse Gamer" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
                     </div>
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <div class="info-text">
-                            <h4>Horário de Funcionamento</h4>
-                            <p>[INSERIR_HORARIO]</p>
-                        </div>
+                    <h3 class="font-bold text-xl mb-1 group-hover:text-brand-secondary transition-colors relative z-20">Mouse Gamer Pro</h3>
+                    <p class="text-gray-400 text-sm mb-5 flex-grow relative z-20">Design ergonômico, botões customizáveis e DPI ajustável.</p>
+                    <div class="flex items-center justify-between mt-auto mb-4 relative z-20">
+                        <span class="text-brand-secondary font-bold text-2xl">Consulte</span>
                     </div>
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/5562984559668?text=Olá, vi o produto Mouse Gamer Pro no site e tenho interesse." target="_blank" class="relative z-20 w-full bg-brand-primary/10 border border-brand-primary/50 text-brand-primary text-center py-3 rounded-xl font-bold group-hover:bg-gradient-to-r group-hover:from-brand-primary group-hover:to-brand-primaryHover group-hover:text-brand-navy group-hover:border-transparent transition-all duration-300 shadow-lg flex justify-center items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Comprar no WhatsApp
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-brand-card rounded-2xl p-5 border border-gray-800 hover:border-brand-secondary/50 transition-all duration-300 group reveal flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(0,229,255,0.15)] relative overflow-hidden" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent z-10 pointer-events-none opacity-50"></div>
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 bg-[#0a1226] flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=400&q=80" alt="Monitor Ultra" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="font-bold text-xl mb-1 group-hover:text-brand-secondary transition-colors relative z-20">Monitor Full HD</h3>
+                    <p class="text-gray-400 text-sm mb-5 flex-grow relative z-20">Cores vivas e taxa de atualização rápida para o melhor visual.</p>
+                    <div class="flex items-center justify-between mt-auto mb-4 relative z-20">
+                        <span class="text-brand-secondary font-bold text-2xl">Consulte</span>
+                    </div>
+                    <a href="https://wa.me/5562984559668?text=Olá, vi o produto Monitor Full HD no site e tenho interesse." target="_blank" class="relative z-20 w-full bg-brand-primary/10 border border-brand-primary/50 text-brand-primary text-center py-3 rounded-xl font-bold group-hover:bg-gradient-to-r group-hover:from-brand-primary group-hover:to-brand-primaryHover group-hover:text-brand-navy group-hover:border-transparent transition-all duration-300 shadow-lg flex justify-center items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Comprar no WhatsApp
+                    </a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-brand-card rounded-2xl p-5 border border-gray-800 hover:border-brand-secondary/50 transition-all duration-300 group reveal flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(0,229,255,0.15)] relative overflow-hidden" style="transition-delay: 300ms;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent z-10 pointer-events-none opacity-50"></div>
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 bg-[#0a1226] flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80" alt="Headset" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="font-bold text-xl mb-1 group-hover:text-brand-secondary transition-colors relative z-20">Headset Gamer</h3>
+                    <p class="text-gray-400 text-sm mb-5 flex-grow relative z-20">Áudio imersivo surround e microfone com cancelamento de ruído.</p>
+                    <div class="flex items-center justify-between mt-auto mb-4 relative z-20">
+                        <span class="text-brand-secondary font-bold text-2xl">Consulte</span>
+                    </div>
+                    <a href="https://wa.me/5562984559668?text=Olá, vi o produto Headset Gamer no site e tenho interesse." target="_blank" class="relative z-20 w-full bg-brand-primary/10 border border-brand-primary/50 text-brand-primary text-center py-3 rounded-xl font-bold group-hover:bg-gradient-to-r group-hover:from-brand-primary group-hover:to-brand-primaryHover group-hover:text-brand-navy group-hover:border-transparent transition-all duration-300 shadow-lg flex justify-center items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Comprar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Variedades Vitrine -->
+    <section id="variedades" class="py-24 bg-gradient-to-b from-[#08152e] to-brand-navy relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-14 text-right">
+                <div class="flex items-center justify-end gap-4 mb-4">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold">Variedades</h2>
+                    <div class="w-12 h-1.5 bg-brand-primary rounded-full shadow-[0_0_10px_rgba(255,184,0,0.5)]"></div>
+                </div>
+                <p class="text-gray-400 text-lg">Acessórios diversos e utilidades para facilitar sua vida.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Card 5 -->
+                <div class="bg-brand-card rounded-2xl p-5 border border-gray-800 hover:border-brand-primary/50 transition-all duration-300 group reveal flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(255,184,0,0.15)] relative overflow-hidden">
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 bg-[#0a1226] flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" alt="Garrafa Térmica" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="font-bold text-xl mb-1 group-hover:text-brand-primary transition-colors">Garrafa Térmica Inox</h3>
+                    <p class="text-gray-400 text-sm mb-5 flex-grow">Isolamento a vácuo. Mantém a temperatura por horas.</p>
+                    <div class="flex items-center justify-between mt-auto mb-4">
+                        <span class="text-brand-primary font-bold text-2xl">Consulte</span>
+                    </div>
+                    <a href="https://wa.me/5562984559668?text=Olá, vi o produto Garrafa Térmica Inox no site e tenho interesse." target="_blank" class="w-full bg-gradient-to-r from-brand-primary to-brand-primaryHover text-brand-navy text-center py-3 rounded-xl font-bold hover:shadow-[0_0_15px_rgba(255,184,0,0.4)] transition-all duration-300 flex justify-center items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Comprar no WhatsApp
+                    </a>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-brand-card rounded-2xl p-5 border border-gray-800 hover:border-brand-primary/50 transition-all duration-300 group reveal flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(255,184,0,0.15)] relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 bg-[#0a1226] flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351cb315?auto=format&fit=crop&w=400&q=80" alt="Ring Light" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="font-bold text-xl mb-1 group-hover:text-brand-primary transition-colors">Ring Light c/ Tripé</h3>
+                    <p class="text-gray-400 text-sm mb-5 flex-grow">Iluminação perfeita para suas fotos, vídeos e lives.</p>
+                    <div class="flex items-center justify-between mt-auto mb-4">
+                        <span class="text-brand-primary font-bold text-2xl">Consulte</span>
+                    </div>
+                    <a href="https://wa.me/5562984559668?text=Olá, vi o produto Ring Light c/ Tripé no site e tenho interesse." target="_blank" class="w-full bg-gradient-to-r from-brand-primary to-brand-primaryHover text-brand-navy text-center py-3 rounded-xl font-bold hover:shadow-[0_0_15px_rgba(255,184,0,0.4)] transition-all duration-300 flex justify-center items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Comprar no WhatsApp
+                    </a>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="bg-brand-card rounded-2xl p-5 border border-gray-800 hover:border-brand-primary/50 transition-all duration-300 group reveal flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(255,184,0,0.15)] relative overflow-hidden" style="transition-delay: 200ms;">
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 bg-[#0a1226] flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=400&q=80" alt="Smartwatch" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="font-bold text-xl mb-1 group-hover:text-brand-primary transition-colors">Smartwatch Fit</h3>
+                    <p class="text-gray-400 text-sm mb-5 flex-grow">Monitore sua saúde e receba notificações no pulso.</p>
+                    <div class="flex items-center justify-between mt-auto mb-4">
+                        <span class="text-brand-primary font-bold text-2xl">Consulte</span>
+                    </div>
+                    <a href="https://wa.me/5562984559668?text=Olá, vi o produto Smartwatch Fit no site e tenho interesse." target="_blank" class="w-full bg-gradient-to-r from-brand-primary to-brand-primaryHover text-brand-navy text-center py-3 rounded-xl font-bold hover:shadow-[0_0_15px_rgba(255,184,0,0.4)] transition-all duration-300 flex justify-center items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Comprar no WhatsApp
+                    </a>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="bg-brand-card rounded-2xl p-5 border border-gray-800 hover:border-brand-primary/50 transition-all duration-300 group reveal flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(255,184,0,0.15)] relative overflow-hidden" style="transition-delay: 300ms;">
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 bg-[#0a1226] flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=400&q=80" alt="Carregador Portátil" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="font-bold text-xl mb-1 group-hover:text-brand-primary transition-colors">Power Bank 10.000mAh</h3>
+                    <p class="text-gray-400 text-sm mb-5 flex-grow">Nunca mais fique sem bateria no seu smartphone.</p>
+                    <div class="flex items-center justify-between mt-auto mb-4">
+                        <span class="text-brand-primary font-bold text-2xl">Consulte</span>
+                    </div>
+                    <a href="https://wa.me/5562984559668?text=Olá, vi o produto Power Bank 10.000mAh no site e tenho interesse." target="_blank" class="w-full bg-gradient-to-r from-brand-primary to-brand-primaryHover text-brand-navy text-center py-3 rounded-xl font-bold hover:shadow-[0_0_15px_rgba(255,184,0,0.4)] transition-all duration-300 flex justify-center items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Comprar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização & Credibilidade -->
+    <section id="localizacao" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-secondary/5 to-transparent pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-[#0b162f] border border-gray-800 rounded-[2rem] p-8 lg:p-14 shadow-2xl reveal relative overflow-hidden">
+                <!-- Inner glow -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-secondary/10 text-brand-secondary font-semibold text-sm mb-6 border border-brand-secondary/20">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            Venha nos visitar
                         </div>
-                        <div class="info-text">
-                            <h4>WhatsApp</h4>
-                            <p>[INSERIR_WHATSAPP]</p>
+                        <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">Nossa Localização</h2>
+                        <p class="text-gray-400 text-lg mb-10 leading-relaxed">
+                            Nossa loja física está de portas abertas para você! Conheça nossos produtos de perto e conte com um atendimento especializado para ajudar na sua escolha.
+                        </p>
+                        
+                        <div class="space-y-8 mb-10">
+                            <div class="flex items-start gap-5">
+                                <div class="w-14 h-14 rounded-2xl bg-brand-primary/10 flex justify-center items-center flex-shrink-0 border border-brand-primary/20">
+                                    <i data-lucide="map" class="w-7 h-7 text-brand-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl mb-1">Endereço</h4>
+                                    <p class="text-gray-400 leading-relaxed">Av. Eng. Fuad Rassi, 520<br>St. Nova Vila, Goiânia - GO<br>CEP: 74653-100</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-5">
+                                <div class="w-14 h-14 rounded-2xl bg-brand-secondary/10 flex justify-center items-center flex-shrink-0 border border-brand-secondary/20">
+                                    <i data-lucide="phone" class="w-7 h-7 text-brand-secondary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl mb-1">WhatsApp</h4>
+                                    <p class="text-gray-400 text-lg">(62) 98455-9668</p>
+                                </div>
+                            </div>
                         </div>
+                        
+                        <a href="https://maps.app.goo.gl/TwfCJZTxCkKcR1Lt5" target="_blank" class="inline-flex justify-center items-center gap-3 bg-brand-secondary hover:bg-brand-secondaryHover text-brand-navy px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 w-full sm:w-auto shadow-[0_10px_20px_rgba(0,229,255,0.2)] hover:shadow-[0_10px_30px_rgba(0,229,255,0.4)] hover:-translate-y-1">
+                            <i data-lucide="navigation" class="w-5 h-5"></i>
+                            Como Chegar no Mapa
+                        </a>
+                    </div>
+                    
+                    <div class="h-[400px] lg:h-[500px] rounded-3xl overflow-hidden border-2 border-gray-800 shadow-2xl relative group">
+                        <!-- Embedded Google Maps -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3822.463283311894!2d-49.2560867!3d-16.653639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935ef33d5df023fb%3A0xbcc0eec1cbbf07b7!2sAv.%20Eng.%20Fuad%20Rassi%2C%20520%20-%20St.%20Nova%20Vila%2C%20Goi%C3%A2nia%20-%20GO%2C%2074653-100!5e0!3m2!1spt-BR!2sbr!4v1716650000000!5m2!1spt-BR!2sbr" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
+                        </iframe>
+                        <div class="absolute inset-0 border-4 border-brand-secondary/0 group-hover:border-brand-secondary/20 rounded-3xl transition-colors duration-500 pointer-events-none"></div>
                     </div>
                 </div>
             </div>
@@ -714,43 +425,59 @@
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Planeta Celulares e Acessórios. Todos os direitos reservados.</p>
+    <footer class="bg-[#020814] py-10 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <div class="font-display text-2xl font-bold mb-4 opacity-70 flex items-center gap-1">
+                <span class="text-white">OUTLET</span> <span class="font-normal text-brand-secondary">da Informática</span>
+            </div>
+            <p class="text-gray-500 text-sm text-center">
+                &copy; 2026 Outlet Informática e Variedades. Todos os direitos reservados.
+            </p>
         </div>
     </footer>
 
-    <!-- FAB WhatsApp -->
-    <a href="https://wa.me/[INSERIR_WHATSAPP]?text=Olá, vim pelo site e gostaria de atendimento." target="_blank" class="fab" title="Fale conosco no WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+    <!-- Floating Action Button -->
+    <a href="https://wa.me/5562984559668?text=Olá, vim pelo site e gostaria de atendimento." target="_blank" class="fixed bottom-6 right-6 lg:bottom-8 lg:right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_10px_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform duration-300 group flex items-center justify-center">
+        <!-- Ping effect -->
+        <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-75 animate-ping duration-1000"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone relative z-10"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     </a>
 
-    <!-- Intersection Observer for Scroll Animations -->
+    <!-- Scripts -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const cards = document.querySelectorAll('.card');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry, index) => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => {
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'translateY(0)';
-                        }, index * 100);
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.1
-            });
+        // Initialize Lucide Icons
+        lucide.createIcons();
 
-            cards.forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = 'opacity 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-                observer.observe(card);
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
             });
         });
+
+        // Scroll Reveal Animations
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
     </script>
 </body>
 </html>
